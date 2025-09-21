@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
  * Application service for Todo operations.
@@ -130,9 +131,13 @@ public class TodoService {
     /**
      * Data transfer object for todo statistics
      */
+    @Schema(description = "Todo statistics information")
     public static class TodoStatistics {
+        @Schema(description = "Total number of todos", example = "15")
         private final long total;
+        @Schema(description = "Number of completed todos", example = "8")
         private final long completed;
+        @Schema(description = "Number of pending todos", example = "7")
         private final long pending;
 
         public TodoStatistics(long total, long completed, long pending) {

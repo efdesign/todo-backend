@@ -11,6 +11,12 @@ import org.springframework.web.bind.annotation.*;
 import jakarta.servlet.http.HttpServletRequest;
 
 import java.util.List;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 /**
  * REST controller for Todo operations.
@@ -18,6 +24,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/v1/todos")
+@Tag(name = "Todos", description = "Todo item management operations")
 public class TodoController {
 
     private final TodoService todoService;
@@ -38,6 +45,13 @@ public class TodoController {
      * Create a new todo
      */
     @PostMapping(consumes = "application/json", produces = "application/json")
+    @Operation(summary = "Create a new todo", description = "Create a new todo item with the provided description")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "201", description = "Todo created successfully",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = Todo.class))),
+        @ApiResponse(responseCode = "400", description = "Invalid request data",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = String.class)))
+    })
     public ResponseEntity<?> createTodo(@RequestBody CreateTodoRequest request) {
         try {
             System.out.println("POST method called!");
@@ -55,6 +69,9 @@ public class TodoController {
      * Get all todos
      */
     @GetMapping
+    @Operation(summary = "Get all todos", description = "Retrieve all todo items ordered by creation date (newest first)")
+    @ApiResponse(responseCode = "200", description = "Successful response",
+        content = @Content(mediaType = "application/json", schema = @Schema(implementation = Todo.class)))
     public ResponseEntity<List<Todo>> getAllTodos() {
         List<Todo> todos = todoService.getAllTodos();
         return ResponseEntity.ok(todos);
@@ -158,14 +175,19 @@ public class TodoController {
      * Get todo statistics
      */
     @GetMapping("/statistics")
+    @Operation(summary = "Get todo statistics", description = "Retrieve statistics about todo items (total, completed, pending)")
+    @ApiResponse(responseCode = "200", description = "Statistics retrieved successfully",
+        content = @Content(mediaType = "application/json", schema = @Schema(implementation = TodoService.TodoStatistics.class)))
     public ResponseEntity<TodoService.TodoStatistics> getStatistics() {
         TodoService.TodoStatistics stats = todoService.getStatistics();
         return ResponseEntity.ok(stats);
     }
 
     // Request DTOs
+    @Schema(description = "Request to create a new todo item")
     public static class CreateTodoRequest {
         @JsonProperty("description")
+        @Schema(description = "Description for the new todo item", example = "Implement user authentication", maxLength = 500)
         private @NotNull String description;
 
         public @Nullable String getDescription() { return description; }
@@ -177,7 +199,9 @@ public class TodoController {
         }
     }
 
+    @Schema(description = "Request to update a todo's description")
     public static class UpdateDescriptionRequest {
+        @Schema(description = "New description for the todo item", example = "Updated task description", maxLength = 500)
         private @NotNull String description;
 
         public @Nullable String getDescription() { return description; }

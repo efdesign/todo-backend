@@ -6,6 +6,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import java.time.LocalDateTime;
 import java.util.Objects;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
  * Todo entity representing a task in the system.
@@ -13,24 +14,30 @@ import java.util.Objects;
  */
 @Entity
 @Table(name = "todos")
+@Schema(description = "Todo item entity")
 public class Todo {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Schema(description = "Unique identifier for the todo item", example = "1")
     private @Nullable Long id;
 
     @Column(nullable = false, length = 500)
+    @Schema(description = "The todo item description", example = "Complete project documentation", maxLength = 500)
     private @NotNull String description;
 
     @Column(nullable = false)
+    @Schema(description = "Whether the todo item is completed", example = "false")
     private boolean completed;
 
     @Column(name = "created_at", nullable = false)
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(description = "When the todo was created", example = "2025-09-21T10:30:00")
     private @NotNull LocalDateTime createdAt;
 
     @Column(name = "updated_at", nullable = false)
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(description = "When the todo was last updated", example = "2025-09-21T11:45:00")
     private @NotNull LocalDateTime updatedAt;
 
     // Default constructor for JPA
