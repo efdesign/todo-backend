@@ -5,6 +5,7 @@
 Spring Boot 3.2.0 REST API for Todo management application. Provides comprehensive CRUD operations, filtering, and statistics for todo items with SQLite database persistence.
 
 **Key Technologies:**
+
 - Spring Boot 3.2.0 with Spring Data JPA
 - SQLite 3.43 with Flyway migrations
 - Hibernate community SQLite dialect
@@ -30,6 +31,7 @@ cd c:\Users\slaye\IdeaProjects\todo-backend; Start-Process powershell -ArgumentL
 ```
 
 **Why This Command:**
+
 - ✅ **Non-blocking**: Runs in separate PowerShell window
 - ✅ **Detailed logging**: `--info` flag provides comprehensive startup information
 - ✅ **Window persistence**: `-NoExit` keeps window open for monitoring
@@ -37,6 +39,7 @@ cd c:\Users\slaye\IdeaProjects\todo-backend; Start-Process powershell -ArgumentL
 - ✅ **Continued workflow**: Original terminal remains free for other tasks
 
 **DO NOT USE:**
+
 - ❌ `./gradlew bootRun` (blocks terminal)
 - ❌ `run_in_terminal` with `isBackground=true` (limited monitoring)
 - ❌ Manual Java commands (missing Spring Boot configuration)
@@ -69,6 +72,7 @@ Invoke-WebRequest -Uri http://localhost:9090/api/v1/todos -Method GET
 ## API Endpoints
 
 ### Todo Operations
+
 - `GET /api/v1/todos` - Get all todos (supports filtering)
 - `POST /api/v1/todos` - Create new todo
 - `GET /api/v1/todos/{id}` - Get specific todo
@@ -77,11 +81,13 @@ Invoke-WebRequest -Uri http://localhost:9090/api/v1/todos -Method GET
 - `PATCH /api/v1/todos/{id}/status` - Toggle completion status
 
 ### Statistics & Utilities
+
 - `GET /api/v1/todos/statistics` - Get count statistics
 - `GET /api/v1/todos/search?q={query}` - Search todos
 - `GET /api/v1/todos?completed={boolean}` - Filter by completion
 
 ### API Documentation
+
 - `GET /v3/api-docs` - OpenAPI JSON specification
 - `GET /v3/api-docs.yaml` - OpenAPI YAML specification
 - `GET /swagger-ui.html` - Interactive API documentation
@@ -89,12 +95,14 @@ Invoke-WebRequest -Uri http://localhost:9090/api/v1/todos -Method GET
 ## Configuration
 
 ### Environment Profiles
+
 - **Development**: `dev` (default) - Uses `data/dev.db`
 - **Configuration**: `application.properties` + `application-dev.properties`
 - **Port**: 9090 (configurable via `server.port`)
 - **CORS**: Enabled for `http://localhost:4200` (Angular frontend)
 
 ### Database Settings
+
 ```properties
 # Main configuration (application.properties)
 spring.profiles.active=dev
@@ -114,6 +122,7 @@ spring.flyway.baseline-on-migrate=true
 ## Development Commands
 
 ### For AI Assistants (Recommended)
+
 ```powershell
 # Start server (non-blocking, with detailed logs)
 cd c:\Users\slaye\IdeaProjects\todo-backend; Start-Process powershell -ArgumentList "-NoExit", "-Command", ".\gradlew.bat bootRun --info" -PassThru
@@ -126,6 +135,7 @@ Remove-Item "data" -Recurse -Force -ErrorAction SilentlyContinue
 ```
 
 ### Standard Development
+
 ```bash
 # Build project
 ./gradlew build
@@ -143,6 +153,7 @@ Remove-Item "data" -Recurse -Force -ErrorAction SilentlyContinue
 ## Testing
 
 ### API Testing Examples
+
 ```powershell
 # Get all todos
 Invoke-WebRequest -Uri "http://localhost:9090/api/v1/todos" -Method GET
@@ -165,16 +176,19 @@ Invoke-WebRequest -Uri "http://localhost:9090/api/v1/todos/statistics" -Method G
 ### Common Issues for AI Assistants
 
 1. **Database Table Missing**
+
    - **Symptom**: `SQLITE_ERROR: no such table: todos`
    - **Solution**: Ensure Flyway migrations run (check logs for migration execution)
    - **Fix**: Clean data directory and restart server
 
 2. **Port Already in Use**
+
    - **Symptom**: `Port 9090 was already in use`
    - **Solution**: Stop existing Java processes
    - **Command**: `Get-Process -Name "java" | Stop-Process -Force`
 
 3. **CORS Issues**
+
    - **Symptom**: Frontend cannot connect to API
    - **Solution**: Verify CORS configuration in `application.properties`
    - **Check**: `spring.web.cors.allowed-origins=http://localhost:4200`
@@ -185,6 +199,7 @@ Invoke-WebRequest -Uri "http://localhost:9090/api/v1/todos/statistics" -Method G
    - **Check**: Logs show "The following 1 profile is active: 'dev'"
 
 ### Startup Success Indicators
+
 ```
 ✅ "Started TodoApiApplication in X seconds"
 ✅ "Database: jdbc:sqlite:C:/Users/slaye/IdeaProjects/todo-backend/data/dev.db"
@@ -231,6 +246,7 @@ This backend is designed to work with the Angular frontend located at:
 `d:\ProgettiD\javaFXtoAngular\todo-frontend\todo-angular-app\`
 
 **Frontend Connection:**
+
 - **Backend URL**: `http://localhost:9090`
 - **Frontend URL**: `http://localhost:4200`
 - **CORS**: Configured to allow frontend requests
