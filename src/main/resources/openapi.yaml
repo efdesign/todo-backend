@@ -1,0 +1,361 @@
+openapi: 3.0.1
+info:
+  title: Todo API
+  description:
+    REST API for Todo Application - Migrated from JavaFX to Angular/Spring
+    Boot
+  contact:
+    name: Todo API Support
+    email: support@todoapi.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  version: 1.0.0
+servers:
+  - url: http://localhost:9090/api/v1
+    description: Development server
+  - url: https://api.todoapp.com/v1
+    description: Production server
+tags:
+  - name: Todos
+    description: Todo item management operations
+paths:
+  /api/v1/todos/{id}/incomplete:
+    put:
+      tags:
+        - Todos
+      operationId: markTodoAsIncomplete
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                $ref: "#/components/schemas/Todo"
+  /api/v1/todos/{id}/description:
+    put:
+      tags:
+        - Todos
+      operationId: updateTodoDescription
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateDescriptionRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                $ref: "#/components/schemas/Todo"
+  /api/v1/todos/{id}/complete:
+    put:
+      tags:
+        - Todos
+      operationId: markTodoAsCompleted
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                $ref: "#/components/schemas/Todo"
+  /api/v1/todos:
+    get:
+      tags:
+        - Todos
+      summary: Get all todos
+      description: Retrieve all todo items ordered by creation date (newest first)
+      operationId: getAllTodos
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Todo"
+    post:
+      tags:
+        - Todos
+      summary: Create a new todo
+      description: Create a new todo item with the provided description
+      operationId: createTodo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTodoRequest"
+        required: true
+      responses:
+        "400":
+          description: Invalid request data
+          content:
+            application/json:
+              schema:
+                type: string
+        "201":
+          description: Todo created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Todo"
+  /api/v1/migration/execute:
+    post:
+      tags:
+        - migration-controller
+      operationId: executeMigration
+      parameters:
+        - name: clearExistingData
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: true
+        - name: javaFxDbPath
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                type: object
+                additionalProperties:
+                  type: object
+  /api/v1/todos/{id}/status:
+    patch:
+      tags:
+        - Todos
+      operationId: toggleTodoStatus
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                $ref: "#/components/schemas/Todo"
+  /api/v1/todos/{id}:
+    get:
+      tags:
+        - Todos
+      operationId: getTodoById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                $ref: "#/components/schemas/Todo"
+    delete:
+      tags:
+        - Todos
+      operationId: deleteTodo
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: OK
+  /api/v1/todos/status/{completed}:
+    get:
+      tags:
+        - Todos
+      operationId: getTodosByStatus
+      parameters:
+        - name: completed
+          in: path
+          required: true
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Todo"
+  /api/v1/todos/statistics:
+    get:
+      tags:
+        - Todos
+      summary: Get todo statistics
+      description: "Retrieve statistics about todo items (total, completed, pending)"
+      operationId: getStatistics
+      responses:
+        "200":
+          description: Statistics retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TodoStatistics"
+  /api/v1/todos/hello:
+    get:
+      tags:
+        - Todos
+      operationId: test
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                type: string
+  /api/v1/migration/validate:
+    get:
+      tags:
+        - migration-controller
+      operationId: validateMigration
+      parameters:
+        - name: javaFxDbPath
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                type: object
+                additionalProperties:
+                  type: object
+  /api/v1/migration/status:
+    get:
+      tags:
+        - migration-controller
+      operationId: getMigrationStatus
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                type: object
+                additionalProperties:
+                  type: object
+  /api/v1/migration/schema:
+    get:
+      tags:
+        - migration-controller
+      operationId: getSchemaInfo
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                type: object
+                additionalProperties:
+                  type: object
+components:
+  schemas:
+    Todo:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Unique identifier for the todo item
+          format: int64
+          example: 1
+        description:
+          maxLength: 500
+          type: string
+          description: The todo item description
+          example: Complete project documentation
+        completed:
+          type: boolean
+          description: Whether the todo item is completed
+          example: false
+        createdAt:
+          type: string
+          description: When the todo was created
+          format: date-time
+        updatedAt:
+          type: string
+          description: When the todo was last updated
+          format: date-time
+      description: Todo item entity
+    UpdateDescriptionRequest:
+      type: object
+      properties:
+        description:
+          maxLength: 500
+          type: string
+          description: New description for the todo item
+          example: Updated task description
+      description: Request to update a todo's description
+    CreateTodoRequest:
+      type: object
+      properties:
+        description:
+          maxLength: 500
+          type: string
+          description: Description for the new todo item
+          example: Implement user authentication
+      description: Request to create a new todo item
+    TodoStatistics:
+      type: object
+      properties:
+        total:
+          type: integer
+          description: Total number of todos
+          format: int64
+          example: 15
+        completed:
+          type: integer
+          description: Number of completed todos
+          format: int64
+          example: 8
+        pending:
+          type: integer
+          description: Number of pending todos
+          format: int64
+          example: 7
+      description: Todo statistics information
