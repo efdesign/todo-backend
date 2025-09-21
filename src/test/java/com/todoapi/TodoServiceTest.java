@@ -94,16 +94,16 @@ class TodoServiceTest {
         // Given
         Todo todo1 = createTestTodo(1L, "First todo", LocalDateTime.now().minusHours(2));
         Todo todo2 = createTestTodo(2L, "Second todo", LocalDateTime.now().minusHours(1));
-        List<Todo> todos = Arrays.asList(todo2, todo1); // Repository returns in reverse order
-        when(todoRepository.findAllByOrderByCreatedAtDesc()).thenReturn(todos);
+        List<Todo> todos = Arrays.asList(todo1, todo2); // Repository returns unsorted
+        when(todoRepository.findAll()).thenReturn(todos);
 
         // When
         List<Todo> result = todoService.getAllTodos();
 
         // Then
         assertThat(result).hasSize(2);
-        assertThat(result.get(0).getId()).isEqualTo(2L);
-        assertThat(result.get(1).getId()).isEqualTo(1L);
+        assertThat(result.get(0).getId()).isEqualTo(2L); // Newer todo first
+        assertThat(result.get(1).getId()).isEqualTo(1L); // Older todo second
     }
 
     @Test

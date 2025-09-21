@@ -46,7 +46,9 @@ public class DatabaseEnvironmentIntegrationTest {
             devTodoRepository.save(devTodo2);
 
             // Verify dev data exists
-            List<Todo> devTodos = devTodoRepository.findAllByOrderByCreatedAtDesc();
+            List<Todo> devTodos = devTodoRepository.findAll().stream()
+                    .sorted((a, b) -> b.getCreatedAt().compareTo(a.getCreatedAt()))
+                    .toList();
             assertThat(devTodos).hasSize(2);
             assertThat(devTodos.get(0).getDescription()).isEqualTo("Dev Integration Todo 2");
             assertThat(devTodos.get(1).getDescription()).isEqualTo("Dev Integration Todo 1");
@@ -87,7 +89,9 @@ public class DatabaseEnvironmentIntegrationTest {
             prodTodoRepository.save(prodTodo3);
 
             // Verify prod data exists
-            List<Todo> prodTodos = prodTodoRepository.findAllByOrderByCreatedAtDesc();
+            List<Todo> prodTodos = prodTodoRepository.findAll().stream()
+                    .sorted((a, b) -> b.getCreatedAt().compareTo(a.getCreatedAt()))
+                    .toList();
             assertThat(prodTodos).hasSize(3);
             assertThat(prodTodos.get(0).getDescription()).isEqualTo("Prod Integration Todo 3");
             assertThat(prodTodos.get(1).getDescription()).isEqualTo("Prod Integration Todo 2");
