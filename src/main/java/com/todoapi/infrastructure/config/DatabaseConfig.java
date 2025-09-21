@@ -19,7 +19,7 @@ public class DatabaseConfig {
     public DataSource dataSource() {
         DriverManagerDataSource dataSource = new DriverManagerDataSource();
         dataSource.setDriverClassName("org.sqlite.JDBC");
-        dataSource.setUrl("jdbc:sqlite:C:\\Users\\slaye\\todos.db");
+        dataSource.setUrl("jdbc:sqlite:todo.db");
         return dataSource;
     }
 

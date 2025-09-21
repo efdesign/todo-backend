@@ -9,7 +9,7 @@ import java.util.Objects;
 
 /**
  * Todo entity representing a task in the system.
- * This matches the JavaFX database schema for seamless integration.
+ * This is the domain model for the Todo application.
  */
 @Entity
 @Table(name = "todos")
@@ -20,44 +20,34 @@ public class Todo {
     private @Nullable Long id;
 
     @Column(nullable = false, length = 500)
-    private @NotNull String title;
-
-    @Column(length = 1000)
-    private @Nullable String description;
+    private @NotNull String description;
 
     @Column(nullable = false)
-    private int completed;
+    private boolean completed;
 
-    @Column(nullable = false)
-    private int priority;
-
-    @Column(name = "created_date", nullable = false)
+    @Column(name = "created_at", nullable = false)
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    private @NotNull LocalDateTime createdDate;
+    private @NotNull LocalDateTime createdAt;
 
-    @Column(name = "updated_date", nullable = false)
+    @Column(name = "updated_at", nullable = false)
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    private @NotNull LocalDateTime updatedDate;
+    private @NotNull LocalDateTime updatedAt;
 
     // Default constructor for JPA
     protected Todo() {}
 
-    public Todo(@NotNull String title) {
-        this.title = title;
-        this.description = "";
-        this.completed = 0;
-        this.priority = 1;
-        this.createdDate = LocalDateTime.now();
-        this.updatedDate = LocalDateTime.now();
+    public Todo(@NotNull String description) {
+        this.description = description;
+        this.completed = false;
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
     }
 
-    public Todo(@NotNull String title, @Nullable String description) {
-        this.title = title;
-        this.description = description != null ? description : "";
-        this.completed = 0;
-        this.priority = 1;
-        this.createdDate = LocalDateTime.now();
-        this.updatedDate = LocalDateTime.now();
+    public Todo(@NotNull String description, boolean completed) {
+        this.description = description;
+        this.completed = completed;
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
     }
 
     // Getters
@@ -65,33 +55,20 @@ public class Todo {
         return id;
     }
 
-    public @NotNull String getTitle() {
-        return title;
-    }
-
-    public @Nullable String getDescription() {
+    public @NotNull String getDescription() {
         return description;
     }
 
-    public int getCompleted() {
+    public boolean isCompleted() {
         return completed;
     }
 
-    public int getPriority() {
-        return priority;
+    public @NotNull LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
-    public @NotNull LocalDateTime getCreatedDate() {
-        return createdDate;
-    }
-
-    public @NotNull LocalDateTime getUpdatedDate() {
-        return updatedDate;
-    }
-
-    // Convenience getters for boolean completed status
-    public boolean isCompleted() {
-        return completed == 1;
+    public @NotNull LocalDateTime getUpdatedAt() {
+        return updatedAt;
     }
 
     // Setters
@@ -99,41 +76,31 @@ public class Todo {
         this.id = id;
     }
 
-    public void setTitle(@NotNull String title) {
-        this.title = title;
-        this.updatedDate = LocalDateTime.now();
-    }
-
-    public void setDescription(@Nullable String description) {
+    public void setDescription(@NotNull String description) {
         this.description = description;
-        this.updatedDate = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
     }
 
-    public void setCompleted(int completed) {
+    public void setCompleted(boolean completed) {
         this.completed = completed;
-        this.updatedDate = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
     }
 
-    public void setPriority(int priority) {
-        this.priority = priority;
-        this.updatedDate = LocalDateTime.now();
+    public void setCreatedAt(@NotNull LocalDateTime createdAt) {
+        this.createdAt = createdAt;
     }
 
-    public void setCreatedDate(@NotNull LocalDateTime createdDate) {
-        this.createdDate = createdDate;
-    }
-
-    public void setUpdatedDate(@NotNull LocalDateTime updatedDate) {
-        this.updatedDate = LocalDateTime.now();
+    public void setUpdatedAt(@NotNull LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
     }
 
     // Business methods
     public void markAsCompleted() {
-        setCompleted(1);
+        setCompleted(true);
     }
 
     public void markAsIncomplete() {
-        setCompleted(0);
+        setCompleted(false);
     }
 
     @Override
@@ -153,12 +120,10 @@ public class Todo {
     public String toString() {
         return "Todo{" +
                 "id=" + id +
-                ", title='" + title + '\'' +
                 ", description='" + description + '\'' +
                 ", completed=" + completed +
-                ", priority=" + priority +
-                ", createdDate=" + createdDate +
-                ", updatedDate=" + updatedDate +
+                ", createdAt=" + createdAt +
+                ", updatedAt=" + updatedAt +
                 '}';
     }
 }

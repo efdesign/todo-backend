@@ -8,7 +8,6 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
-import java.util.Objects;
 
 /**
  * Transformer for converting JavaFX Todo data to Spring Boot Todo entities.
@@ -22,42 +21,62 @@ public class TodoDataTransformer {
      * Transform a JavaFX Todo DTO to a Spring Boot Todo entity
      *
      * Schema mapping:
-     * - JavaFX.title → Spring Boot.title
-     * - JavaFX.completed (INTEGER 0/1) → Spring Boot.completed (INTEGER 0/1)
-     * - JavaFX.created_date → Spring Boot.createdDate
-     * - JavaFX.updated_date → Spring Boot.updatedDate
-     * - JavaFX.priority → Spring Boot.priority
-     * - JavaFX.description → Spring Boot.description
+     * - JavaFX.title → Spring Boot.description
+     * - JavaFX.completed (INTEGER 0/1) → Spring Boot.completed (BOOLEAN)
+     * - JavaFX.created_date → Spring Boot.createdAt
+     * - JavaFX.updated_date → Spring Boot.updatedAt
+     * - JavaFX.priority is ignored (not in Spring Boot schema)
+     * - JavaFX.description is concatenated with title if present
      */
     public Todo transform(JavaFxTodoDto javaFxTodo) {
         if (javaFxTodo == null) {
             return null;
         }
 
+        // Map title to description (main field mapping)
+        String description = createDescription(javaFxTodo);
+
+        // Convert INTEGER completed to BOOLEAN
+        boolean completed = javaFxTodo.isCompleted();
+
         // Create Spring Boot Todo entity
-        Todo springBootTodo = new Todo(javaFxTodo.getTitle(), javaFxTodo.getDescription());
-
-        // Set completed status (already integer in both schemas)
-        springBootTodo.setCompleted(javaFxTodo.getCompleted());
-
-        // Set priority
-        springBootTodo.setPriority(javaFxTodo.getPriority());
+        Todo springBootTodo = new Todo(description, completed);
 
         // Set timestamps if available
         if (javaFxTodo.getCreatedDate() != null) {
-            LocalDateTime createdDate = LocalDateTime.ofInstant(javaFxTodo.getCreatedDate(), ZoneOffset.systemDefault());
-            springBootTodo.setCreatedDate(createdDate);
+            LocalDateTime createdAt = LocalDateTime.ofInstant(javaFxTodo.getCreatedDate(), ZoneOffset.systemDefault());
+            springBootTodo.setCreatedAt(createdAt);
         }
 
         if (javaFxTodo.getUpdatedDate() != null) {
-            LocalDateTime updatedDate = LocalDateTime.ofInstant(javaFxTodo.getUpdatedDate(), ZoneOffset.systemDefault());
-            springBootTodo.setUpdatedDate(updatedDate);
+            LocalDateTime updatedAt = LocalDateTime.ofInstant(javaFxTodo.getUpdatedDate(), ZoneOffset.systemDefault());
+            springBootTodo.setUpdatedAt(updatedAt);
         }
 
         log.debug("Transformed JavaFX todo '{}' to Spring Boot todo '{}'",
-                 javaFxTodo.getTitle(), springBootTodo.getTitle());
+                 javaFxTodo.getTitle(), springBootTodo.getDescription());
 
         return springBootTodo;
+    }
+
+    /**
+     * Create the description field for Spring Boot from JavaFX data
+     * Uses title as the primary description, and appends description if present
+     */
+    private String createDescription(JavaFxTodoDto javaFxTodo) {
+        String title = javaFxTodo.getTitle();
+        String description = javaFxTodo.getDescription();
+
+        if (title == null || title.trim().isEmpty()) {
+            return description != null ? description : "";
+        }
+
+        if (description == null || description.trim().isEmpty()) {
+            return title;
+        }
+
+        // If both title and description exist, combine them
+        return title + " - " + description;
     }
 
     /**
@@ -69,32 +88,21 @@ public class TodoDataTransformer {
         }
 
         // Check that essential data was preserved
-        boolean titleMatches = source.getTitle() != null && source.getTitle().equals(result.getTitle());
-        boolean descriptionMatches = Objects.equals(source.getDescription(), result.getDescription());
-        boolean completedMatches = source.getCompleted() == result.getCompleted();
-        boolean priorityMatches = source.getPriority() == result.getPriority();
-
-        if (!titleMatches) {
-            log.warn("Title mismatch: expected '{}', got '{}'",
-                    source.getTitle(), result.getTitle());
-        }
+        String expectedDescription = createDescription(source);
+        boolean descriptionMatches = expectedDescription.equals(result.getDescription());
+        boolean completedMatches = source.isCompleted() == result.isCompleted();
 
         if (!descriptionMatches) {
             log.warn("Description mismatch: expected '{}', got '{}'",
-                    source.getDescription(), result.getDescription());
+                    expectedDescription, result.getDescription());
         }
 
         if (!completedMatches) {
             log.warn("Completed status mismatch: expected {}, got {}",
-                    source.getCompleted(), result.getCompleted());
+                    source.isCompleted(), result.isCompleted());
         }
 
-        if (!priorityMatches) {
-            log.warn("Priority mismatch: expected {}, got {}",
-                    source.getPriority(), result.getPriority());
-        }
-
-        return titleMatches && descriptionMatches && completedMatches && priorityMatches;
+        return descriptionMatches && completedMatches;
     }
 
     /**

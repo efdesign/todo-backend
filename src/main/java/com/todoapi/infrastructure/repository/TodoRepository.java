@@ -16,20 +16,20 @@ public interface TodoRepository extends JpaRepository<Todo, Long> {
     /**
      * Find all todos ordered by creation date (newest first)
      */
-    List<Todo> findAllByOrderByCreatedDateDesc();
+    List<Todo> findAllByOrderByCreatedAtDesc();
 
     /**
      * Find todos by completion status
      */
-    List<Todo> findByCompleted(int completed);
+    List<Todo> findByCompleted(boolean completed);
 
     /**
      * Find todos by completion status ordered by creation date
      */
-    List<Todo> findByCompletedOrderByCreatedDateDesc(int completed);
+    List<Todo> findByCompletedOrderByCreatedAtDesc(boolean completed);
 
     /**
      * Count todos by completion status
      */
-    long countByCompleted(int completed);
+    long countByCompleted(boolean completed);
 }

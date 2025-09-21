@@ -42,7 +42,7 @@ public class TodoController {
         try {
             System.out.println("POST method called!");
             System.out.println("Received request: " + request);
-            Todo todo = todoService.createTodo(request.getTitle());
+            Todo todo = todoService.createTodo(request.getDescription());
             return ResponseEntity.status(HttpStatus.CREATED).body(todo);
         } catch (Exception e) {
             System.err.println("Error: " + e.getMessage());
@@ -71,14 +71,14 @@ public class TodoController {
     }
 
     /**
-     * Update a todo's title
+     * Update a todo's description
      */
-    @PutMapping("/{id}/title")
-    public ResponseEntity<Todo> updateTodoTitle(
+    @PutMapping("/{id}/description")
+    public ResponseEntity<Todo> updateTodoDescription(
             @PathVariable Long id,
-            @RequestBody UpdateTitleRequest request) {
+            @RequestBody UpdateDescriptionRequest request) {
         try {
-            Todo todo = todoService.updateTodoTitle(id, request.getTitle());
+            Todo todo = todoService.updateTodoDescription(id, request.getDescription());
             return ResponseEntity.ok(todo);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().build();
@@ -165,22 +165,22 @@ public class TodoController {
 
     // Request DTOs
     public static class CreateTodoRequest {
-        @JsonProperty("title")
-        private @NotNull String title;
+        @JsonProperty("description")
+        private @NotNull String description;
 
-        public @Nullable String getTitle() { return title; }
-        public void setTitle(@Nullable String title) { this.title = title; }
+        public @Nullable String getDescription() { return description; }
+        public void setDescription(@Nullable String description) { this.description = description; }
 
         @Override
         public String toString() {
-            return "CreateTodoRequest{title='" + title + "'}";
+            return "CreateTodoRequest{description='" + description + "'}";
         }
     }
 
-    public static class UpdateTitleRequest {
-        private @NotNull String title;
+    public static class UpdateDescriptionRequest {
+        private @NotNull String description;
 
-        public @Nullable String getTitle() { return title; }
-        public void setTitle(@Nullable String title) { this.title = title; }
+        public @Nullable String getDescription() { return description; }
+        public void setDescription(@Nullable String description) { this.description = description; }
     }
 }
