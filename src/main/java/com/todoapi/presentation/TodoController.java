@@ -25,6 +25,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 @RestController
 @RequestMapping("/api/v1/todos")
 @Tag(name = "Todos", description = "Todo item management operations")
+@CrossOrigin(origins = {"http://localhost:4200", "http://127.0.0.1:4200"})
 public class TodoController {
 
     private final TodoService todoService;
