@@ -14,9 +14,9 @@ import java.util.List;
 public interface TodoRepository extends JpaRepository<Todo, Long> {
 
     /**
-     * Find all todos ordered by creation date (newest first)
+     * Find all todos
      */
-    List<Todo> findAllByOrderByCreatedAtDesc();
+    List<Todo> findAll();
 
     /**
      * Find todos by completion status

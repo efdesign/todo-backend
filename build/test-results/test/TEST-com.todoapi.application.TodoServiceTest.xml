@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.todoapi.application.TodoServiceTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2025-09-21T14:21:03" hostname="DESKTOP-GHPC3TD" time="0.981">
+  <properties/>
+  <testcase name="getStatistics_ShouldReturnCorrectStatistics()" classname="com.todoapi.application.TodoServiceTest" time="0.935"/>
+  <testcase name="createTodo_WithValidDescription_ShouldCreateAndReturnTodo()" classname="com.todoapi.application.TodoServiceTest" time="0.013"/>
+  <testcase name="markTodoAsCompleted_WithExistingId_ShouldMarkAsCompleted()" classname="com.todoapi.application.TodoServiceTest" time="0.002"/>
+  <testcase name="updateTodoDescription_WithNonExistingId_ShouldThrowException()" classname="com.todoapi.application.TodoServiceTest" time="0.005"/>
+  <testcase name="getTodoById_WithNonExistingId_ShouldReturnEmpty()" classname="com.todoapi.application.TodoServiceTest" time="0.003"/>
+  <testcase name="createTodo_WithTooLongDescription_ShouldThrowException()" classname="com.todoapi.application.TodoServiceTest" time="0.001"/>
+  <testcase name="createTodo_WithNullDescription_ShouldThrowException()" classname="com.todoapi.application.TodoServiceTest" time="0.001"/>
+  <testcase name="getTodoById_WithExistingId_ShouldReturnTodo()" classname="com.todoapi.application.TodoServiceTest" time="0.001"/>
+  <testcase name="deleteTodo_WithNonExistingId_ShouldThrowException()" classname="com.todoapi.application.TodoServiceTest" time="0.001"/>
+  <testcase name="updateTodoDescription_WithValidData_ShouldUpdateAndReturnTodo()" classname="com.todoapi.application.TodoServiceTest" time="0.001"/>
+  <testcase name="deleteTodo_WithExistingId_ShouldDeleteTodo()" classname="com.todoapi.application.TodoServiceTest" time="0.001"/>
+  <testcase name="createTodo_WithEmptyDescription_ShouldThrowException()" classname="com.todoapi.application.TodoServiceTest" time="0.0"/>
+  <testcase name="createTodo_WithWhitespaceOnlyDescription_ShouldThrowException()" classname="com.todoapi.application.TodoServiceTest" time="0.001"/>
+  <testcase name="getAllTodos_ShouldReturnAllTodosOrderedByCreationDate()" classname="com.todoapi.application.TodoServiceTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

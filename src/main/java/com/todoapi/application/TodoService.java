@@ -44,7 +44,9 @@ public class TodoService {
      */
     @Transactional(readOnly = true)
     public @NotNull List<@NotNull Todo> getAllTodos() {
-        return todoRepository.findAllByOrderByCreatedAtDesc();
+        return todoRepository.findAll().stream()
+                .sorted((a, b) -> b.getCreatedAt().compareTo(a.getCreatedAt()))
+                .toList();
     }
 
     /**
